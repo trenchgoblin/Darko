@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Darko</title>
+        <link rel="stylesheet" href="style.css">
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Jersey+10&display=swap" rel="stylesheet">
+    </head>
+        <body>
+
+            <video autoplay muted loop playsinline id="bg-video">
+                <source src="video.mp4" type="video/mp4">
+            </video>
+
+            <div class="top-buttons">
+                <button onclick="window.open('https://x.com/DarkoVsTheWorld', '_blank')">X</button>
+                <button id="buyBtn"><span class="btnTitle">BUY $DARKO</span></button>
+                <button id="faqBtn" onclick="window.location.href='faq.html'"><span class="btnTitle">FAQ</span></button>
+            </div>
+            <div class="center">
+                <h1 class="Title">Darko</h1>
+                <button id="caBtn" data-copy="PASTE_YOUR_CA_HERE">
+                    <span class="btnTitle">CA: PASTE_YOUR_CA_HERE</span>
+                </button>
+            </div>
+        <div class="scanlines"></div>
+        <script>
+            const caBtn = document.getElementById("caBtn");
+
+            caBtn.addEventListener("click", () => {
+                const text = caBtn.getAttribute("data-copy");
+
+                // copy to clipboard
+                navigator.clipboard.writeText(text);
+
+                // store original
+                const original = caBtn.innerHTML;
+
+                // change to copied state
+                caBtn.innerHTML = "<span class='btnTitle'>COPIED</span>";
+                caBtn.classList.add("copied");
+
+                // revert after 5 seconds
+                setTimeout(() => {
+                    caBtn.innerHTML = original;
+                    caBtn.classList.remove("copied");
+                }, 3000);
+            });
+    </script>
+        </body>
+</html>
